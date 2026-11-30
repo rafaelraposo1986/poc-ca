@@ -1,0 +1,93 @@
+{
+  "workflowApiVersion": "1.1",
+  "key": "REPLACE-WITH-PACKAGE-KEY",
+  "metaData": {
+    "icon": "images/icon.png",
+    "category": "custom"
+  },
+  "type": "REST",
+  "lang": {
+    "en-US": {
+      "name": "POC Endpoint Caller",
+      "description": "Chama um endpoint externo configur\u00e1vel por jornada"
+    }
+  },
+  "arguments": {
+    "execute": {
+      "inArguments": [],
+      "outArguments": [],
+      "url": "https://rafaelraposo1986.github.io/poc-ca/execute",
+      "verb": "POST",
+      "body": "",
+      "header": "",
+      "format": "json",
+      "useJwt": false,
+      "timeout": 10000
+    }
+  },
+  "configurationArguments": {
+    "applicationExtensionKey": "REPLACE-WITH-PACKAGE-KEY",
+    "save": {
+      "url": "https://rafaelraposo1986.github.io/poc-ca/save"
+    },
+    "publish": {
+      "url": "https://rafaelraposo1986.github.io/poc-ca/publish"
+    },
+    "validate": {
+      "url": "https://rafaelraposo1986.github.io/poc-ca/validate"
+    },
+    "stop": {
+      "url": "https://rafaelraposo1986.github.io/poc-ca/stop"
+    }
+  },
+  "wizardSteps": [
+    {
+      "label": "Configurar endpoint",
+      "key": "step1"
+    }
+  ],
+  "userInterfaces": {
+    "configModal": {
+      "height": 420,
+      "width": 640,
+      "fullscreen": false
+    }
+  },
+  "schema": {
+    "arguments": {
+      "execute": {
+        "inArguments": [
+          {
+            "targetEndpoint": {
+              "dataType": "Text",
+              "isNullable": false,
+              "direction": "in"
+            }
+          },
+          {
+            "httpMethod": {
+              "dataType": "Text",
+              "isNullable": true,
+              "direction": "in"
+            }
+          },
+          {
+            "apiVersion": {
+              "dataType": "Text",
+              "isNullable": true,
+              "direction": "in"
+            }
+          },
+          {
+            "contactKey": {
+              "dataType": "Text",
+              "isNullable": false,
+              "direction": "in"
+            }
+          }
+        ],
+        "outArguments": []
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>POC Endpoint Caller</title>
+  <style>
+    body { font-family: -apple-system, "Salesforce Sans", Arial, sans-serif; margin: 24px; color: #181818; }
+    h2 { margin-top: 0; font-size: 18px; }
+    label { display: block; font-weight: 600; margin: 14px 0 4px; font-size: 13px; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #c9c9c9; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+    .hint { color: #706e6b; font-size: 12px; margin-top: 4px; }
+    .err { color: #ba0517; font-size: 12px; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <h2>Configuração do endpoint</h2>
+
+  <label for="targetEndpoint">Endpoint de destino (URL)</label>
+  <input id="targetEndpoint" type="url" placeholder="https://api.cliente.com/v1/notify" />
+  <div class="hint">Esse valor é gravado nos inArguments da jornada (é ele que o script Python vai trocar).</div>
+
+  <label for="httpMethod">Método HTTP</label>
+  <select id="httpMethod">
+    <option>POST</option><option>PUT</option><option>GET</option>
+  </select>
+
+  <label for="apiVersion">Versão da API (parâmetro extra, apenas para simular)</label>
+  <input id="apiVersion" type="text" placeholder="v1" />
+
+  <div id="err" class="err">Informe uma URL https:// válida.</div>
+
+  <script src="https://unpkg.com/postmonger@0.0.16/postmonger.js"></script>
+  <script>
+    (function () {
+      var connection = new Postmonger.Session();
+      var activity = {};
+      var $ = function (id) { return document.getElementById(id); };
+
+      connection.on('initActivity', function (data) {
+        activity = data || {};
+        var inArgs = (((activity.arguments || {}).execute || {}).inArguments) || [];
+        var merged = inArgs.reduce(function (acc, a) { return Object.assign(acc, a); }, {});
+        $('targetEndpoint').value = merged.targetEndpoint || '';
+        $('httpMethod').value = merged.httpMethod || 'POST';
+        $('apiVersion').value = merged.apiVersion || '';
+      });
+
+      // Com um único wizard step o botão "Done" dispara clickedNext
+      connection.on('clickedNext', save);
+      connection.on('clickedDone', save);
+
+      function save() {
+        var url = $('targetEndpoint').value.trim();
+        if (!/^https?:\/\/\S+$/i.test(url)) {
+          $('err').style.display = 'block';
+          connection.trigger('ready');
+          return;
+        }
+        activity.arguments = activity.arguments || {};
+        activity.arguments.execute = activity.arguments.execute || {};
+        activity.arguments.execute.inArguments = [{
+          targetEndpoint: url,
+          httpMethod: $('httpMethod').value,
+          apiVersion: $('apiVersion').value.trim(),
+          contactKey: '{{Contact.Key}}'
+        }];
+        activity.metaData = activity.metaData || {};
+        activity.metaData.isConfigured = true;
+        connection.trigger('updateActivity', activity);
+      }
+
+      // script está no fim do <body>, o DOM já existe
+      connection.trigger('ready');
+    })();
+  </script>
+</body>
+</html>

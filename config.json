@@ -1,6 +1,6 @@
 {
   "workflowApiVersion": "1.1",
-  "key": "REPLACE-WITH-PACKAGE-KEY",
+  "key": "f74a4806-e847-436c-b2ea-3d07a7813166",
   "metaData": {
     "icon": "images/icon.png",
     "category": "custom"
@@ -26,7 +26,7 @@
     }
   },
   "configurationArguments": {
-    "applicationExtensionKey": "REPLACE-WITH-PACKAGE-KEY",
+    "applicationExtensionKey": "f74a4806-e847-436c-b2ea-3d07a7813166",
     "save": {
       "url": "https://rafaelraposo1986.github.io/poc-ca/save"
     },

@@ -28,16 +28,16 @@
   "configurationArguments": {
     "applicationExtensionKey": "f74a4806-e847-436c-b2ea-3d07a7813166",
     "save": {
-      "url": "https://rafaelraposo1986.github.io/poc-ca/save"
+      "url": "https://httpbin.org/anything/save"
     },
     "publish": {
-      "url": "https://rafaelraposo1986.github.io/poc-ca/publish"
+      "url": "https://httpbin.org/anything/publish"
     },
     "validate": {
-      "url": "https://rafaelraposo1986.github.io/poc-ca/validate"
+      "url": "https://httpbin.org/anything/validate"
     },
     "stop": {
-      "url": "https://rafaelraposo1986.github.io/poc-ca/stop"
+      "url": "https://httpbin.org/anything/stop"
     }
   },
   "wizardSteps": [
